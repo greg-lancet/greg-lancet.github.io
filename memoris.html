@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mémoris, a case by Grégoire Triay</title>
+<meta name="description" content="Mémoris: a discreet earpiece that helps people with memory loss stay in the conversation. What Grégoire Triay built, how it handles privacy and regulation, what failed and how the company runs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="sub">
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">Grégoire Triay</a>
+    <a class="back" href="index.html#career">Back to career development</a>
+  </div>
+</header>
+
+<main>
+<div class="page-head">
+  <div class="wrap">
+    <img class="mark" src="assets/memoris/logo.png" alt="Mémoris logo: a forget-me-not with four pale-blue petals and one deep-blue petal" width="120" height="120">
+    <h1>Mémoris</h1>
+    <p class="lead">Mémoris is a prompter, like in a theatre. A discreet earpiece follows the conversation and slips the missing word into the wearer's ear: a first name, a family tie, the thread of the topic. Nobody else hears it.</p>
+    <p class="small">Founder, CEO and CTO. Toulouse, November 2025 to present. <a href="https://memoris.health">memoris.health</a></p>
+  </div>
+</div>
+
+<section class="sec" aria-labelledby="m-problem">
+  <div class="wrap">
+    <h2 id="m-problem">The problem</h2>
+    <p class="lead">After a forgotten name, people stop talking, decline invitations and withdraw.</p>
+    <div class="text" style="margin-top:24px">
+      <p>Isolation is one of the modifiable risk factors associated with dementia (Lancet Commission, 2024). Mémoris helps the wearer stay in the exchange, and with it keep their social life and their autonomy.</p>
+      <p>A patient with early-onset Alzheimer's told me: "It would be magic." My field work so far also covers the residents of a senior residence, two psychologists in a care home and the Toulouse geriatric network.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="m-built">
+  <div class="wrap">
+    <h2 id="m-built">What I built</h2>
+    <p class="lead">I designed and built the whole platform alone. It runs today as a working software chain on consumer hardware.</p>
+    <ul class="rows">
+      <li><span class="k">Pipeline</span><span>Real-time, in Go: speech-to-text, an LLM and speech synthesis.</span></li>
+      <li><span class="k">Memory</span><span>A memory graph on PostgreSQL with pgvector.</span></li>
+      <li><span class="k">Relay</span><span>An Android app in Kotlin that drives the bone-conduction headset.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="m-speaker">
+  <div class="wrap">
+    <h2 id="m-speaker">Knowing who is speaking</h2>
+    <p class="lead">The hardest problem was speaker identification. I designed the engine from scratch.</p>
+    <ul class="rows">
+      <li><span class="k">Voice embeddings</span><span>ECAPA-TDNN.</span></li>
+      <li><span class="k">Windows</span><span>Rolling windows at several scales.</span></li>
+      <li><span class="k">Sessions</span><span>Voices are matched from one session to the next.</span></li>
+      <li><span class="k">Names</span><span>An LLM proposes a name, and a deterministic check can refute it.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec field-a" aria-labelledby="m-privacy">
+  <div class="wrap">
+    <h2 id="m-privacy">Privacy and regulation</h2>
+    <p class="lead">Mémoris does not treat the disease and it does not record conversations. No raw audio is stored, and data is erased on request.</p>
+    <ul class="rows">
+      <li><span class="k">Medicines agency</span><span>A filing with the innovation desk of the French agency (ANSM).</span></li>
+      <li><span class="k">Classification</span><span>A medical-device classification strategy.</span></li>
+      <li><span class="k">GDPR</span><span>A map of personal data and an impact assessment.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" style="border-top:0" aria-labelledby="m-field">
+  <div class="wrap">
+    <h2 id="m-field">Field and recognition</h2>
+    <ul class="rows">
+      <li><span class="k">Field work</span><span>With a senior residence and the Toulouse geriatric network.</span></li>
+      <li><span class="k">Prize</span><span>Niteo prize.</span></li>
+      <li><span class="k">Programmes</span><span>Lanceur d'Étoiles, and Bras Droit des Dirigeants mentoring.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="m-failed">
+  <div class="wrap">
+    <h2 id="m-failed">What did not work</h2>
+    <p class="lead">In September 2026 I presented Mémoris to residents of a senior residence. The product held and my pitch failed.</p>
+    <div class="text" style="margin-top:24px">
+      <p>I dropped the "memory aid" promise for the general public and moved recruitment to one-to-one conversations. The roadmap now starts with deferred, non-clinical training sessions, and real-time prompting comes later.</p>
+      <p>Several accelerator applications were also turned down as too early. I kept the feedback and changed the order of delivery.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="m-run">
+  <div class="wrap">
+    <h2 id="m-run">How I run it</h2>
+    <p class="lead">I am the only human, so I built the company as a system.</p>
+    <div class="text" style="margin-top:24px">
+      <p>A team of AI agents, each with a role (engineering, legal, clinical, finance, field), works under my direction and review. Every question is a ticket, more than 600 so far, and every decision is dated and written down. They investigate and I decide.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pagefoot">
+  <div class="wrap">
+    <p class="cta" style="margin-top:0">
+      <a class="btn solid" href="index.html#career">Back to career development</a>
+      <a class="btn" href="index.html#memoris">Play the scene</a>
+      <a class="btn" href="docs/ppp/04-internship-report.html">Internship report</a>
+    </p>
+  </div>
+</footer>
+</body>
+</html>

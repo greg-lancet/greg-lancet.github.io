@@ -1,0 +1,14 @@
+# Tooling and working files
+.agents/
+.claude/
+skills-lock.json
+design/
+
+# Sources and notes: only the HTML pages and the slides PDF are published
+docs/ppp/*.md
+docs/ppp/slides/
+
+# Mémoris working material: only the logo is used on the site
+assets/memoris/*
+!assets/memoris/logo.png
+assets/img/

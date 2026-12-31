@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Internship report: Mémoris, Grégoire Triay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="sub">
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../index.html">Grégoire Triay</a>
+    <a class="back" href="../../index.html#ppp">Back to the career project</a>
+  </div>
+</header>
+<main class="doc">
+  <article class="wrap">
+<h1>Internship report: Mémoris</h1>
+<p>Grégoire Triay, ENSEEIHT, Computer Science. Internship carried out in my own company, Mémoris, Toulouse, summer 2026.</p>
+<h2>The company and the problem</h2>
+<p>Mémoris is a company I founded in November 2025. It builds a discreet earpiece for people with memory loss. The device follows the conversation and gives the wearer what they are missing (a first name, a family tie, the thread of the topic) by bone conduction, so nobody else hears it.</p>
+<p>After a forgotten name, people stop talking, decline invitations and withdraw. Social isolation is one of the modifiable risk factors associated with dementia (Lancet Commission, 2024). Mémoris does not treat the disease. Its aim is to keep people in the conversation.</p>
+<h2>My mission</h2>
+<p>I was the only person in the company, so the internship had three parts: build the platform, test the idea with the people it is for, and make the project legally possible.</p>
+<h2>What I did</h2>
+<h3>Engineering</h3>
+<p>I designed and wrote the whole platform. A real-time pipeline in Go receives audio, transcribes it, asks a language model what the wearer needs, and answers by speech synthesis. Memory is a graph stored in PostgreSQL with pgvector. An Android relay in Kotlin connects the bone-conduction headset. The hardest problem was knowing who is speaking. I built a speaker-identification engine from scratch: voice embeddings (ECAPA-TDNN), rolling windows at several scales, matching voices from one session to the next, and names proposed by a language model then checked by a deterministic rule that can refute them. I split the code into five repositories with written contracts between them.</p>
+<h3>Field</h3>
+<p>I pitched to investors and advisers, and presented the product to the residents of a senior residence in September 2026. The residents liked the idea and rejected my words: "memory aid" sounded like a diagnosis. I interviewed two psychologists in a care home, who told me not to sell it as something modern. I rewrote every public text around daily life and social contact.</p>
+<h3>Regulation</h3>
+<p>A device that listens to conversations in a health context is at the crossing of medical-device law and data-protection law. I filed with the innovation desk of the French medicines agency (ANSM), wrote a classification strategy, a map of personal data and a data-protection impact assessment. One design decision came from this work: no raw audio is ever stored.</p>
+<h3>Running the company</h3>
+<p>I organised the work with a team of AI agents, each with a role (engineering, legal, clinical, finance, field), which I direct and review. Every question is a ticket and every decision is written down and dated. This is what let one student hold engineering, regulation and field at the same time.</p>
+<h2>Results</h2>
+<ul><li>A working software prototype of the full chain on consumer hardware.</li><li>A regulatory path agreed after the agency's answer, in two product versions.</li><li>The Niteo prize, the Lanceur d'Étoiles programme and a mentoring programme for founders.</li><li>Several accelerator applications turned down as too early.</li><li>A changed plan: sessions that train memory first, real-time prompting later.</li></ul>
+<h2>What I learned</h2>
+<p>Technically, I learned to design for the worst acoustic case: old voices, hearing aids, several people talking at once.</p>
+<p>About the work, I learned that the buyer, the user and the person who can say no are three different people, and that each needs a different sentence.</p>
+<p>About myself, I learned that I am fastest when I show unfinished work to the person it is for, and that I like the days when I talk to a psychologist in the morning and change a data model in the afternoon. This is why my career project is a role between the customer and the system: founder, forward deployed engineer or solution architect.</p>
+  </article>
+</main>
+<footer class="pagefoot">
+  <div class="wrap"><a class="btn" href="../../index.html#ppp">Back to the documents for the jury</a></div>
+</footer>
+</body>
+</html>

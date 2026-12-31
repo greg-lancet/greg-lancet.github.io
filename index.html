@@ -1,1612 +1,561 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Grégoire Triay - Professional Portfolio</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;600&display=swap');
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --cream: #f5f1e8;
-            --brown: #6b4423;
-            --dark-brown: #3d2817;
-            --sage: #8b9b7e;
-            --terracotta: #c77a5a;
-            --light-sage: #b8c5b0;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background: #000;
-            color: var(--dark-brown);
-            overflow-x: hidden;
-        }
-
-        /* Navigation fixe en haut */
-        .top-nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            background: rgba(0, 0, 0, 0.95);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            padding: 15px 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 24px;
-            font-weight: 900;
-            color: var(--cream);
-            letter-spacing: 2px;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 30px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--cream);
-            text-decoration: none;
-            font-size: 11px;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            transition: all 0.3s;
-            font-weight: 600;
-        }
-
-        .nav-links a:hover {
-            color: var(--terracotta);
-        }
-
-        /* Hero Section - Style Magazine */
-        .hero {
-            min-height: 100vh;
-            background: var(--cream);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 100px 40px 60px;
-            position: relative;
-        }
-
-        .hero-content {
-            max-width: 1400px;
-            width: 100%;
-        }
-
-        .hero-title {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(80px, 15vw, 200px);
-            font-weight: 900;
-            color: var(--brown);
-            text-align: center;
-            letter-spacing: -2px;
-            line-height: 0.9;
-            margin-bottom: 30px;
-        }
-
-        .hero-subtitle {
-            text-align: center;
-            font-size: 14px;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: var(--dark-brown);
-            margin-bottom: 60px;
-            font-weight: 600;
-        }
-
-        /* Grid de sections - Style Editorial */
-        .editorial-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 0;
-            margin-top: 80px;
-        }
-
-        .editorial-section {
-            position: relative;
-            overflow: hidden;
-            cursor: pointer;
-            transition: all 0.5s ease;
-        }
-
-        .editorial-section::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.7) 100%);
-            z-index: 1;
-            opacity: 0;
-            transition: opacity 0.5s;
-        }
-
-        .editorial-section:hover::before {
-            opacity: 1;
-        }
-
-        .section-image {
-            width: 100%;
-            height: 500px;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-
-        .editorial-section:hover .section-image {
-            transform: scale(1.05);
-        }
-
-        .section-number {
-            position: absolute;
-            top: 30px;
-            left: 30px;
-            font-size: 12px;
-            letter-spacing: 2px;
-            color: var(--cream);
-            z-index: 2;
-            font-weight: 600;
-        }
-
-        .section-title {
-            position: absolute;
-            bottom: 30px;
-            left: 30px;
-            font-family: 'Playfair Display', serif;
-            font-size: 32px;
-            font-weight: 700;
-            color: var(--cream);
-            z-index: 2;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        /* Pages de contenu - Style Magazine */
-        .content-page {
-            background: var(--cream);
-            padding: 120px 60px 80px;
-            min-height: 100vh;
-        }
-
-        .content-container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .page-header {
-            margin-bottom: 80px;
-            text-align: center;
-        }
-
-        .page-title {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(60px, 10vw, 120px);
-            font-weight: 900;
-            color: var(--brown);
-            letter-spacing: -1px;
-            margin-bottom: 20px;
-        }
-
-        .page-subtitle {
-            font-size: 14px;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: var(--dark-brown);
-            font-weight: 600;
-        }
-
-        /* Cards éditorial */
-        .editorial-card {
-            background: white;
-            margin-bottom: 60px;
-            overflow: hidden;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
-        }
-
-        .card-header {
-            padding: 50px 60px 30px;
-            border-bottom: 2px solid var(--brown);
-        }
-
-        .card-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 36px;
-            font-weight: 700;
-            color: var(--brown);
-            margin-bottom: 15px;
-        }
-
-        .card-meta {
-            display: flex;
-            gap: 30px;
-            font-size: 12px;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            color: var(--terracotta);
-            font-weight: 600;
-        }
-
-        .card-content {
-            padding: 40px 60px 50px;
-        }
-
-        .card-content ul {
-            list-style: none;
-            padding: 0;
-        }
-
-        .card-content li {
-            padding: 12px 0;
-            padding-left: 25px;
-            position: relative;
-            line-height: 1.8;
-            color: var(--dark-brown);
-        }
-
-        .card-content li::before {
-            content: '—';
-            position: absolute;
-            left: 0;
-            color: var(--terracotta);
-            font-weight: 600;
-        }
-
-        /* Section Objectif */
-        .objectif-box {
-            background: var(--brown);
-            color: var(--cream);
-            padding: 60px;
-            margin-bottom: 80px;
-            position: relative;
-        }
-
-        .objectif-box::before {
-            content: '"';
-            position: absolute;
-            top: 0px;
-            left: 10px;
-            font-family: 'Playfair Display', serif;
-            font-size: 120px;
-            color: rgba(245, 241, 232, 0.2);
-            line-height: 1;
-        }
-
-        .objectif-text {
-            font-size: 18px;
-            line-height: 1.8;
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Skills Grid - Style Magazine */
-        .skills-editorial {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 40px;
-            margin: 60px 0;
-        }
-
-        .skill-block {
-            border-left: 4px solid var(--brown);
-            padding-left: 25px;
-        }
-
-        .skill-block h3 {
-            font-family: 'Playfair Display', serif;
-            font-size: 24px;
-            color: var(--brown);
-            margin-bottom: 20px;
-        }
-
-        .skill-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .skill-tag {
-            background: white;
-            padding: 8px 16px;
-            font-size: 11px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            border: 1px solid var(--brown);
-            color: var(--dark-brown);
-            font-weight: 600;
-        }
-
-        /* Contact Info */
-        .contact-editorial {
-            background: var(--sage);
-            padding: 60px;
-            margin: 80px 0;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 30px;
-            max-width: 100%;
-            box-sizing: border-box;
-        }
-
-        .contact-item {
-            color: white;
-            word-break: break-word;
-            overflow-wrap: break-word;
-        }
-
-        .contact-label {
-            font-size: 11px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 10px;
-            opacity: 0.8;
-            font-weight: 600;
-        }
-
-        .contact-value {
-            font-size: 16px;
-            /* Réduit de 18px à 16px */
-            font-weight: 600;
-            line-height: 1.4;
-        }
-
-        /* Responsive pour contact */
-        @media (max-width: 768px) {
-            .contact-editorial {
-                padding: 40px 20px;
-                grid-template-columns: 1fr;
-                gap: 25px;
-                margin: 40px 0;
-            }
-
-            .contact-value {
-                font-size: 14px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .contact-editorial {
-                padding: 30px 15px;
-            }
-
-            .contact-value {
-                font-size: 13px;
-            }
-        }
-
-        /* CV Downloads */
-        .cv-section {
-            text-align: center;
-            padding: 80px 0;
-            background: white;
-            margin: 60px 0;
-        }
-
-        .cv-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 48px;
-            color: var(--brown);
-            margin-bottom: 40px;
-        }
-
-        .cv-buttons {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn-editorial {
-            padding: 20px 50px;
-            background: var(--brown);
-            color: var(--cream);
-            text-decoration: none;
-            font-size: 12px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            font-weight: 600;
-            transition: all 0.3s;
-            border: 2px solid var(--brown);
-        }
-
-        .btn-editorial:hover {
-            background: transparent;
-            color: var(--brown);
-        }
-
-        .btn-editorial.outline {
-            background: transparent;
-            color: var(--brown);
-        }
-
-        .btn-editorial.outline:hover {
-            background: var(--brown);
-            color: var(--cream);
-        }
-
-        /* Video Section */
-        .video-section {
-            background: var(--dark-brown);
-            padding: 80px 60px;
-            margin: 80px 0;
-            text-align: center;
-        }
-
-        .video-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 48px;
-            color: var(--cream);
-            margin-bottom: 20px;
-        }
-
-        .video-subtitle {
-            color: var(--light-sage);
-            margin-bottom: 40px;
-            font-size: 14px;
-            letter-spacing: 2px;
-        }
-
-        .video-placeholder {
-            background: var(--cream);
-            padding: 100px;
-            max-width: 800px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 20px;
-        }
-
-        .video-icon {
-            font-size: 80px;
-            color: var(--brown);
-        }
-
-        /* Footer */
-        footer {
-            background: #000;
-            color: var(--cream);
-            padding: 80px 60px 40px;
-            text-align: center;
-        }
-
-        .footer-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 48px;
-            margin-bottom: 30px;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 40px;
-            margin: 40px 0;
-        }
-
-        .footer-links a {
-            color: var(--cream);
-            font-size: 14px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-
-        .footer-links a:hover {
-            color: var(--terracotta);
-        }
-
-        .copyright {
-            margin-top: 60px;
-            font-size: 11px;
-            opacity: 0.6;
-            letter-spacing: 1px;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .top-nav {
-                padding: 15px 20px;
-            }
-
-            .nav-links {
-                display: none;
-            }
-
-            .hero {
-                padding: 80px 20px 40px;
-            }
-
-            .hero-title {
-                font-size: 60px;
-            }
-
-            .editorial-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .content-page {
-                padding: 100px 20px 60px;
-            }
-
-            .card-header,
-            .card-content {
-                padding: 30px;
-            }
-
-            .objectif-box {
-                padding: 40px 30px;
-            }
-
-            .contact-editorial {
-                padding: 40px 30px;
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* Scroll animations */
-        .fade-up {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s ease;
-        }
-
-        .fade-up.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Image placeholders avec couleurs */
-        .img-green {
-            background: linear-gradient(135deg, var(--sage) 0%, var(--light-sage) 100%);
-        }
-
-        .img-brown {
-            background: linear-gradient(135deg, var(--brown) 0%, var(--dark-brown) 100%);
-        }
-
-        .img-terra {
-            background: linear-gradient(135deg, var(--terracotta) 0%, #a65d42 100%);
-        }
-
-        /* Profil photo style */
-        .profile-section {
-            text-align: center;
-            margin: 60px 0;
-        }
-
-        .profile-photo {
-            width: 200px;
-            height: 200px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid var(--brown);
-            margin-bottom: 30px;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grégoire Triay, ePortfolio</title>
+<meta name="description" content="Grégoire Triay, founder of Mémoris and engineering student at ENSEEIHT, Toulouse. Career project, documents for the jury, course, experience and mobility.">
+<script>document.documentElement.className='js'</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
 </head>
-
 <body>
-    <!-- Navigation -->
-    <nav class="top-nav">
-        <div class="logo">GT</div>
-        <ul class="nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#engineering">Engineering Courses</a></li>
-            <li><a href="#career">Career Development</a></li>
-            <li><a href="#mobility">Mobility</a></li>
-            <li><a href="#engagement">Civic Engagement</a></li>
-            <li><a href="#activities">Sports & Activities</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
+<a class="skip" href="#ppp">Skip to the career project</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#welcome">Grégoire Triay</a>
+    <a class="ppp-quick" href="#ppp">PPP Career Project</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+    <nav class="links" id="links" aria-label="Sections">
+      <a href="#welcome">Welcome</a>
+      <a class="ppp" href="#ppp">PPP Career Project</a>
+      <a href="#course">Engineering course</a>
+      <a href="#career">Career development</a>
+      <a href="#mobility">International mobility</a>
+      <a href="#civic">Sustainability &amp; civic engagement</a>
+      <a href="#sport">Sport &amp; other activities</a>
+      <a href="#contact">Contact</a>
     </nav>
+  </div>
+</header>
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="hero-content">
-            <h1 class="hero-title">GRÉGOIRE<br>TRIAY</h1>
-            <p class="hero-subtitle">Solution Architect × Engineering Student</p>
+<main>
 
-            <!-- Introduction -->
-            <div style="max-width: 900px; margin: 60px auto 80px; text-align: center;">
-                <p style="font-size: 18px; line-height: 1.8; color: var(--dark-brown); font-weight: 400;">
-                    Welcome to my professional portfolio. I'm a final-year engineering student at
-                    <strong>ENSEEIHT</strong>,
-                    specializing in Digital Sciences with a focus on Artificial Intelligence, blockchain technology,
-                    and medical technologies.
-                </p>
-                <p style="font-size: 16px; line-height: 1.8; color: var(--dark-brown); margin-top: 20px;">
-                    This eportfolio showcases my academic journey, professional experiences, and career aspirations
-                    as I prepare for international mobility and future leadership roles in technology innovation.
-                </p>
-            </div>
+<!-- ═════════ Welcome ═════════ -->
+<section id="welcome" aria-labelledby="h-name">
+  <div class="hero">
+    <div class="wrap">
+      <h1 id="h-name">Grégoire Triay</h1>
+      <p class="who">Founder of Mémoris. Engineering student at ENSEEIHT, Toulouse.</p>
+      <p class="pos">I work between a hard problem and a system that runs, with the people who have the problem in the room.</p>
 
-            <!-- Grid Editorial -->
-            <div class="editorial-grid">
-                <a href="#engineering" class="editorial-section">
-                    <div class="section-image img-green"></div>
-                    <span class="section-number">01 EDUCATION</span>
-                    <h3 class="section-title"> </h3>
-                </a>
-                <a href="#career" class="editorial-section">
-                    <div class="section-image img-brown"></div>
-                    <span class="section-number">02 EXPERIENCE</span>
-                    <h3 class="section-title"> </h3>
-                </a>
-                <a href="#mobility" class="editorial-section">
-                    <div class="section-image img-terra"></div>
-                    <span class="section-number">03 GLOBAL</span>
-                    <h3 class="section-title"> </h3>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Info -->
-    <!--
-    <div class="contact-editorial">
-        <div class="contact-item">
-            <div class="contact-label">Email</div>
-            <div class="contact-value">gregoire.triay@etu.toulouse-inp.fr</div>
-        </div>
-        <div class="contact-item">
-            <div class="contact-label">Téléphone</div>
-            <div class="contact-value">+33 6 13 69 23 92</div>
-        </div>
-        <div class="contact-item">
-            <div class="contact-label">Localisation</div>
-            <div class="contact-value">Toulouse, France</div>
-        </div>
-        <div class="contact-item">
-            <div class="contact-label">Date de naissance</div>
-            <div class="contact-value">14 Mars 2005</div>
-        </div>
+      <figure class="life">
+        <div id="life" role="img" aria-label="A line of my life from age 12 to 26. The school track runs through the baccalauréat, the Prépa des INP and ENSEEIHT. The work track runs through freelance back-ends from age 12, algorithmic trading from 15, Connektica and Mémoris at 20. Both meet now, at 21. An exchange at WUST in China follows in 2027, then three planned branches: A, founder and CEO of Mémoris; B, forward deployed engineer in applied AI; C, solution architect in industrial software."></div>
+        <figcaption class="small">School above, work below, by age. The solid lines are lived and the dashed lines are planned.</figcaption>
+        <noscript><p class="small">School: baccalauréat (2022), Prépa des INP (2023 to 2025), ENSEEIHT (2025 to present). Work: freelance back-ends (2017 to 2019), algorithmic trading (2020 to 2023), Connektica (2025), Mémoris (2025 to present). Next: an exchange at WUST, China, in 2027, then plan A, B or C.</p></noscript>
+      </figure>
     </div>
-    -->
-    <!-- Page Accueil/Objectif -->
-    <section class="content-page">
-        <div class="content-container" style="backdrop-filter: blur(30px); border-radius: 5px;">
-            <div class="page-header fade-up">
-                <h2 class="page-title">Welcome</h2>
-                <p class="page-subtitle">My Journey & Goals</p>
-            </div>
+  </div>
 
-            <div class="objectif-box fade-up" style="border-radius: 5px;">
-                <p class="objectif-text">
-                    "Success is not final, failure is not fatal: it is the courage to continue that counts." — Winston
-                    Churchill
-                </p>
-            </div>
-
-            <!-- CV Downloads -->
-            <div class="cv-section fade-up">
-                <h3 class="cv-title">Curriculum Vitae</h3>
-                <div class="cv-buttons">
-                    <a href="./cvs/cv_fr.pdf" class="btn-editorial">📄 CV French</a>
-                    <a href="./cvs/cv_en.pdf" class="btn-editorial">📄 CV English</a>
-                    <a href="https://www.linkedin.com/in/gr%C3%A9goire-triay-b07b75386/"
-                        class="btn-editorial outline">💼 LinkedIn</a>
-                </div>
-            </div>
+  <div class="intro">
+    <div class="wrap">
+      <div>
+        <p class="lead">I build products end to end and take them all the way to the customer: I design the solution, deploy it and get it adopted.</p>
+        <div class="text" style="margin-top:24px">
+          <p>I wrote my first back-ends at twelve, for friends' startups. Today I study computer science at ENSEEIHT and run Mémoris, a discreet earpiece that helps people with memory loss stay in the conversation.</p>
         </div>
-    </section>
+        <p class="cta">
+          <a class="btn solid" href="#ppp">Career project and documents</a>
+          <a class="btn" href="cvs/cv_en.pdf">CV (PDF)</a>
+        </p>
+      </div>
+      <dl class="facts">
+        <div><dt>Age</dt><dd>21</dd></div>
+        <div><dt>Based in</dt><dd>Toulouse</dd></div>
+        <div><dt>English</dt><dd>C2</dd></div>
+        <div><dt>Spanish</dt><dd>B1</dd></div>
+        <div><dt>Tools</dt><dd>Rust, Go, real-time systems, LLMs</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
 
-    <!-- Formation Ingénieur -->
-    <section class="content-page" id="engineering" style="background: white;">
-        <div class="content-container">
-            <div class="page-header fade-up">
-                <h2 class="page-title">Engineering Education</h2>
-                <p class="page-subtitle">Academic Background</p>
-            </div>
+<!-- ═════════ PPP ═════════ -->
+<section class="sec" id="ppp" aria-labelledby="h-ppp">
+  <div class="wrap">
+    <h2 id="h-ppp">PPP career project</h2>
 
-            <div class="editorial-card fade-up">
-                <div class="card-header">
-                    <h3 class="card-title">ENSEEIHT - Computer Science</h3>
-                    <div class="card-meta">
-                        <span>2025 – Present</span>
-                        <span>Toulouse, France</span>
-                    </div>
-                </div>
-                <div class="card-content">
-                    <p style="font-size: 16px; line-height: 1.8; margin-bottom: 20px;">
-                        Engineering degree specialized in Computer Sciences, with focus on artificial intelligence,
-                        optimization, and complex systems.
-                    </p>
-                </div>
-            </div>
+    <div id="documents">
+      <h3 style="margin-bottom:32px">Documents for the jury</h3>
+      <ul class="docs">
+        <li><span class="t">CV, <a href="cvs/cv_en.pdf">English</a> and <a href="cvs/cv_fr.pdf">French</a></span><span class="st">PDF</span></li>
+        <li><span class="t"><a href="#pitch">Pitch video</a><small>3 min 50, on this page</small></span><span class="st">Video</span></li>
+        <li><span class="t"><a href="docs/ppp/ppp-slides.pdf">PPP slides</a><small>7 slides</small></span><span class="st">PDF</span></li>
+        <li><span class="t"><a href="docs/ppp/01-target-job-ad.html">Target job ad</a><small>Forward Deployed Engineer Intern, Netter (Paris)</small></span><span class="st">Page</span></li>
+        <li><span class="t">Cover letter, <a href="docs/ppp/02-cover-letter-en.html">English</a> and <a href="docs/ppp/03-lettre-motivation-fr.html">French</a></span><span class="st">Page</span></li>
+        <li><span class="t"><a href="docs/ppp/04-internship-report.html">Internship report</a><small>Mémoris</small></span><span class="st">Page</span></li>
+        <li><span class="t"><a rel="nofollow" href="docs/ppp/05-mentor-interview-1-investors.html">Mentor interview 1</a><small>A business angel and a medtech executive, 7 September 2026</small></span><span class="st">Page</span></li>
+        <li><span class="t"><a rel="nofollow" href="docs/ppp/06-mentor-interview-2-ceo-mentors.html">Mentor interview 2</a><small>Two former managing directors, 12 October 2026</small></span><span class="st">Page</span></li>
+        <li><span class="t"><a href="docs/ppp/07-mentor-interview-3-fde.html">Mentor interview 3</a><small>Interviewed a Forward Deployed Engineer</small></span><span class="st">Page</span></li>
+      </ul>
+    </div>
 
-            <div class="editorial-card fade-up">
-                <div class="card-header">
-                    <h3 class="card-title">Prépa des INPs Toulouse</h3>
-                    <div class="card-meta">
-                        <span>2023 – 2025</span>
-                        <span>Classe Préparatoire</span>
-                    </div>
-                </div>
-                <div class="card-content">
-                    <p style="font-size: 16px; line-height: 1.8;">
-                        Two-year intensive preparatory program for engineering schools, with rigorous training in
-                        mathematics, physics, and engineering sciences.
-                    </p>
-                </div>
-            </div>
+    <div class="block" id="plans">
+      <h3>Three five-year plans</h3>
+      <p class="lead" style="margin-bottom:56px">I need a role where I own a problem end to end, because I do my best work when nobody stands between me and the person who has the problem.</p>
 
-            <div class="editorial-card fade-up">
-                <div class="card-header">
-                    <h3 class="card-title">High School Diploma - With Highest Honors</h3>
-                    <div class="card-meta">
-                        <span>2022</span>
-                        <span>Lycée Pierre d'Aragon</span>
-                    </div>
-                </div>
-                <div class="card-content">
-                    <ul>
-                        <li>Mathematics and Physics specializations</li>
-                        <li>Participated in National French and History Competition (2021)</li>
-                    </ul>
-                </div>
-            </div>
+      <div class="switch" role="group" aria-label="Choose a plan">
+        <button type="button" class="pa" data-plan="a" aria-pressed="true" aria-label="Plan A">A</button>
+        <button type="button" class="pb" data-plan="b" aria-pressed="false" aria-label="Plan B">B</button>
+        <button type="button" class="pc" data-plan="c" aria-pressed="false" aria-label="Plan C">C</button>
+      </div>
+      <table class="plans" id="plans-grid" data-plan="a">
+        <caption class="sr">Three five-year plans compared</caption>
+        <colgroup><col class="k"><col><col><col></colgroup>
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col" class="pa"><b>A</b><span>Founder and CEO, Mémoris</span></th>
+            <th scope="col" class="pb"><b>B</b><span>Forward deployed engineer, applied AI</span></th>
+            <th scope="col" class="pc"><b>C</b><span>Solution architect, industrial software</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">What it is</th>
+            <td>From prototype to first users, then a clinical pilot with Toulouse University Hospital.</td>
+            <td>The engineer a company sends to its hardest customer, writing production code on site.</td>
+            <td>Design the answer to a client's problem before it is built, then follow delivery.</td>
+          </tr>
+          <tr>
+            <th scope="row">What I have</th>
+            <td>A platform I built alone, first field work and the Niteo prize.</td>
+            <td>A forward-deployed internship in aerospace and industry. Real-time speech and LLM pipelines.</td>
+            <td>A solution architect internship at Connektica, with a job offer at the end.</td>
+          </tr>
+          <tr>
+            <th scope="row">What is missing</th>
+            <td>A medical co-founder, a first funding round, and time alongside my degree.</td>
+            <td>Experience inside a scaling company, and a large codebase that is not mine.</td>
+            <td>Depth in one industry, and a certification on a major cloud platform.</td>
+          </tr>
+          <tr>
+            <th scope="row">Next step</th>
+            <td>A first version in the hands of families: non-clinical memory training sessions.</td>
+            <td>An internship in a startup or scale-up, between engineering and the field.</td>
+            <td>A longer mission with an industrial client, ideally abroad.</td>
+          </tr>
+        </tbody>
+      </table>
 
-            <!-- Compétences -->
-            <div style="margin-top: 100px;">
-                <h3
-                    style="font-family: 'Playfair Display', serif; font-size: 48px; color: var(--brown); margin-bottom: 60px; text-align: center;">
-                    Technical Skills
-                </h3>
+      <p class="text after-grid">In all three I write the code and I sit in the meeting. They need the same four things: systems engineering, applied AI, listening to a non-technical user, and working in English.</p>
 
-                <div class="skills-editorial">
-                    <div class="skill-block fade-up">
-                        <h3>Development</h3>
-                        <div class="skill-list">
-                            <span class="skill-tag">Front-End</span>
-                            <span class="skill-tag">Back-End</span>
-                            <span class="skill-tag">DevOps</span>
-                            <span class="skill-tag">APIs</span>
-                        </div>
-                    </div>
-
-                    <div class="skill-block fade-up">
-                        <h3>Artificial Intelligence</h3>
-                        <div class="skill-list">
-                            <span class="skill-tag">Deep Learning</span>
-                            <span class="skill-tag">Neural Networks</span>
-                            <span class="skill-tag">LLMs</span>
-                            <span class="skill-tag">Regression</span>
-                        </div>
-                    </div>
-
-                    <div class="skill-block fade-up">
-                        <h3>Blockchain</h3>
-                        <div class="skill-list">
-                            <span class="skill-tag">Smart Contracts</span>
-                            <span class="skill-tag">Rust</span>
-                            <span class="skill-tag">Elrond</span>
-                            <span class="skill-tag">Architecture</span>
-                        </div>
-                    </div>
-
-                    <div class="skill-block fade-up">
-                        <h3>Data & Analytics</h3>
-                        <div class="skill-list">
-                            <span class="skill-tag">Power BI</span>
-                            <span class="skill-tag">Data Science</span>
-                            <span class="skill-tag">Modeling</span>
-                            <span class="skill-tag">Optimization</span>
-                        </div>
-                    </div>
-
-                    <div class="skill-block fade-up">
-                        <h3>Project Management</h3>
-                        <div class="skill-list">
-                            <span class="skill-tag">Notion</span>
-                            <span class="skill-tag">Trello</span>
-                            <span class="skill-tag">Todoist</span>
-                            <span class="skill-tag">Agile</span>
-                        </div>
-                    </div>
-
-                    <div class="skill-block fade-up">
-                        <h3>Fields of Expertise</h3>
-                        <div class="skill-list">
-                            <span class="skill-tag">Biology</span>
-                            <span class="skill-tag">Physics</span>
-                            <span class="skill-tag">Chemistry</span>
-                            <span class="skill-tag">Communication</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      <details class="more">
+        <summary>Why each plan fits</summary>
+        <div class="body">
+          <p><b>Plan A.</b> Full ownership: product, regulation, field and funding. I also have a regulatory roadmap and two support programmes behind me.</p>
+          <p><b>Plan B.</b> It is what I did at Connektica and do every week at Mémoris, with a team and a product behind me, and it keeps the variety I need. I would look at applied-AI companies in healthcare, speech and agents, in Paris, remote or abroad. The internship could be as forward deployed engineer, solutions architect, or right hand to a founder.</p>
+          <p><b>Plan C.</b> The same position between client and system, with longer cycles and larger clients. At Connektica the customers were in aerospace, space and industry, between Toulouse and Montréal.</p>
         </div>
-    </section>
+      </details>
+    </div>
 
-    <!-- Expériences Professionnelles -->
-    <section class="content-page" id="career">
-        <div class="content-container">
-            <div class="page-header fade-up">
-                <h2 class="page-title">Professional Experience</h2>
-                <p class="page-subtitle">Career Development</p>
-            </div>
+    <div class="block" id="how">
+      <h3>How I got here, in five design-thinking steps</h3>
+      <ol class="steps">
+        <li><b>Empathize</b><span>Field work with a patient, the residents of a senior residence and two care-home psychologists.</span></li>
+        <li><b>Define</b><span>After a forgotten name, people stop talking, decline invitations and withdraw.</span></li>
+        <li><b>Ideate</b><span>Three delivery orders: a real-time prompter, a memory-training companion, or a tool for speech therapists.</span></li>
+        <li><b>Prototype</b><span>A working software chain on a bone-conduction headset and an Android relay.</span></li>
+        <li><b>Test</b><span>Residents of a senior residence, September 2026. The product held and my pitch failed.</span></li>
+      </ol>
+      <p class="text closing">I learn fastest when I put something unfinished in front of the person it is for, and all three plans ask for that.</p>
 
-            <div class="editorial-card fade-up">
-                <div class="card-header">
-                    <h3 class="card-title">Founder & CEO</h3>
-                    <div class="card-meta">
-                        <span>Memoris</span>
-                        <span>September 2025 – Present</span>
-                        <span>Toulouse, France</span>
-                    </div>
-                </div>
-                <div class="card-content">
-                    <p style="font-style: italic; color: var(--brown); margin-bottom: 15px; font-weight: 600;">
-                        "The conversations that we don't have anymore"
-                    </p>
-                    <ul>
-                        <li>Building conversational prosthethic for Alzeihmer's patients through natural conversation and memory
-                            recall</li>
-                        <li>Developing solutions that help them maintain cognitive function and dignity</li>
-                        <li>Conducting user testing with patients and caregivers to iterate product-market fit</li>
-                        <li>Applying for i-Lab competition and French Tech grants for early-stage funding</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="editorial-card fade-up">
-                <div class="card-header">
-                    <h3 class="card-title">Solution Architect</h3>
-                    <div class="card-meta">
-                        <span>Connektica</span>
-                        <span>June 2025 – Present</span>
-                        <span>Toulouse / Montréal</span>
-                    </div>
-                </div>
-                <div class="card-content">
-                    <ul>
-                        <li>Solving complex industrial client requirements</li>
-                        <li>Designing solutions for complex problems</li>
-                        <li>Data Science using Power BI</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="editorial-card fade-up">
-                <div class="card-header">
-                    <h3 class="card-title">Blockchain & Back-end Expert</h3>
-                    <div class="card-meta">
-                        <span>New Waves Payments</span>
-                        <span>2020 – 2023</span>
-                    </div>
-                </div>
-                <div class="card-content">
-                    <ul>
-                        <li>Design and development of cryptocurrency payment solution for merchants</li>
-                        <li>Implementation of Rust smart contracts on blockchain</li>
-                        <li>Architecture and development of highly scalable backend</li>
-                        <li>Close collaboration with merchants to adapt the solution</li>
-                        <li>Autonomous management of development and deployment</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="editorial-card fade-up">
-                <div class="card-header">
-                    <h3 class="card-title">Performance Architect</h3>
-                    <div class="card-meta">
-                        <span>Tuleeps</span>
-                        <span>2019</span>
-                    </div>
-                </div>
-                <div class="card-content">
-                    <ul>
-                        <li>Development of high-performance backend services in Rust</li>
-                        <li>Implementation of complex matching system</li>
-                        <li>Integration of WebRTC protocol for instant messaging</li>
-                        <li>Continuous optimization of system performance</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="editorial-card fade-up">
-                <div class="card-header">
-                    <h3 class="card-title">Lead Developer</h3>
-                    <div class="card-meta">
-                        <span>Cloothe</span>
-                        <span>2018 – 2019</span>
-                    </div>
-                </div>
-                <div class="card-content">
-                    <ul>
-                        <li>Backend development in Go for fashion social network</li>
-                        <li>Implementation of Deep Learning recommendation algorithms</li>
-                        <li>Design and development of high-performance APIs</li>
-                        <li>Setup of MongoDB and Redis infrastructure</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="editorial-card fade-up">
-                <div class="card-header">
-                    <h3 class="card-title">Expert Blockchain</h3>
-                    <div class="card-meta">
-                        <span>Tchoo</span>
-                        <span>Mai 2018 – Décembre 2018</span>
-                    </div>
-                </div>
-                <div class="card-content">
-                    <ul>
-                        <li>Development and deployment of Rust Smart Contracts on Elrond</li>
-                        <li>Design and maintenance of highly scalable backend</li>
-                        <li>System performance optimization</li>
-                        <li>Management of blockchain deployments</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="editorial-card fade-up">
-                <div class="card-header">
-                    <h3 class="card-title">Lead Back-end</h3>
-                    <div class="card-meta">
-                        <span>Symphonia</span>
-                        <span>2016 – 2018</span>
-                    </div>
-                </div>
-                <div class="card-content">
-                    <ul>
-                        <li>Creation and maintenance of multi-protocol proxy system</li>
-                        <li>Continuous code adaptation based on user needs</li>
-                        <li>Network performance optimization</li>
-                        <li>Custom solution development</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Compétences Managériales -->
-            <div style="margin-top: 100px;">
-                <h3
-                    style="font-family: 'Playfair Display', serif; font-size: 48px; color: var(--brown); margin-bottom: 60px; text-align: center;">
-                    Leadership & Management Skills
-                </h3>
-
-                <div class="skills-editorial">
-                    <div class="skill-block fade-up">
-                        <h3>Technical Leadership</h3>
-                        <ul style="list-style: none; padding: 0;">
-                            <li>Project architecture and technology choices</li>
-                            <li>Establishment of development standards</li>
-                            <li>Technical documentation writing</li>
-                            <li>Development planning and monitoring</li>
-                            <li>Technology watch and innovation</li>
-                        </ul>
-                    </div>
-
-                    <div class="skill-block fade-up">
-                        <h3>Project Management</h3>
-                        <ul style="list-style: none; padding: 0;">
-                            <li>Coordination of technical teams</li>
-                            <li>Definition and tracking of development milestones</li>
-                            <li>Organization of work and priorities</li>
-                            <li>Client relationship management</li>
-                            <li>Quality assurance of deliverables</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <!-- Vidéo UVP -->
-            <div class="video-section fade-up">
-                <h3 class="video-title">Unique Value Proposal</h3>
-                <!-- Section Video UVP - YouTube Integration -->
-                <div class="video-placeholder"
-                    style="background: transparent; border-radius: 12px; padding: 40px 30px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); max-width: 1000px; margin: 0 auto;">
-                    <!-- YouTube Video Embed (Responsive 16:9) -->
-                    <iframe
-                        src="https://player.vimeo.com/video/1132628377?context=Vimeo%5CController%5CApi%5CResources%5CVideoController.&h=068c547d1f&s=6e1046fb412074c1bef1938fdba89f7a848024a3_1762041639&title=0&byline=0&portrait=0 "
-                        frameborder="0" allow="autoplay; fullscreen" width="640" height="360" style="border: none;">
-                        allowfullscreen></iframe>
-
-                    <!-- Description -->
-                    <div style="text-align: center; padding: 25px;">
-                        <!-- Timestamps (optional) -->
-                        <div
-                            style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; font-size: 13px; color: var(--brown); margin-top: 20px; ">
-                            <span style="padding: 6px 12px; background: rgba(139, 69, 19, 0.08); border-radius: 6px;">📍
-                                0:00
-                                Introduction</span>
-                            <span style="padding: 6px 12px; background: rgba(139, 69, 19, 0.08); border-radius: 6px;">📍
-                                0:50
-                                Present</span>
-                            <span style="padding: 6px 12px; background: rgba(139, 69, 19, 0.08); border-radius: 6px;">📍
-                                1:30
-                                Past</span>
-                            <span style="padding: 6px 12px; background: rgba(139, 69, 19, 0.08); border-radius: 6px;">📍
-                                2:20
-                                Future</span>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
+      <details class="more">
+        <summary>The evidence behind each step</summary>
+        <div class="body">
+          <p><b>Empathize.</b> A patient with early-onset Alzheimer's told me: "It would be magic." I also presented to the residents of a senior residence, met two psychologists in a care home and worked with the Toulouse geriatric network.</p>
+          <p><b>Define.</b> Isolation is one of the modifiable risk factors associated with dementia (Lancet Commission, 2024).</p>
+          <p><b>Prototype.</b> The chain runs on consumer hardware. I will build a custom device once the software has earned it.</p>
+          <p><b>Test.</b> I dropped the "memory aid" promise for the general public and moved recruitment to one-to-one conversations. The roadmap now starts with deferred, non-clinical training sessions, and real-time prompting comes later.</p>
         </div>
-    </section>
+      </details>
+    </div>
+  </div>
+</section>
 
-    <!-- Mobilité Internationale -->
-    <section class="content-page" id="mobility" style="background: white;">
-        <div class="content-container">
-            <div class="page-header fade-up">
-                <h2 class="page-title">Mobility</h2>
-                <p class="page-subtitle">International Experience & Languages</p>
-            </div>
+<!-- ═════════ Engineering course ═════════ -->
+<section class="sec" id="course" aria-labelledby="h-course">
+  <div class="wrap">
+    <h2 id="h-course">Engineering course</h2>
 
-            <!-- Languages -->
-            <div
-                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-bottom: 80px;">
-                <div class="editorial-card fade-up">
-                    <div class="card-header">
-                        <h3 class="card-title">🇬🇧 English</h3>
-                        <div class="card-meta">
-                            <span>Level C2 - Bilingual</span>
-                        </div>
-                    </div>
-                    <div class="card-content">
-                        <p style="font-size: 16px; line-height: 1.8;">
-                            Full professional proficiency. Daily use in technical and managerial contexts.
-                        </p>
-                    </div>
-                </div>
+    <ul class="rows">
+      <li><span class="k">2025 to present</span><span><b>ENSEEIHT (Toulouse INP).</b> Engineering degree, Digital Sciences. Currently in M1.</span></li>
+      <li><span class="k">2023 to 2025</span><span><b>Prépa des INP, Toulouse.</b> Two-year preparatory programme.</span></li>
+      <li><span class="k">2022</span><span><b>Baccalauréat, highest honours.</b> Lycée Pierre d'Aragon, Muret.</span></li>
+    </ul>
+    <p class="text" style="margin-top:40px">For my final year I chose X-HEC Entrepreneurs, the joint École Polytechnique and HEC programme for founders. It trains the half of the job that an engineering school leaves out: customers, money, people.</p>
 
-                <div class="editorial-card fade-up">
-                    <div class="card-header">
-                        <h3 class="card-title">🇪🇸 Spanish</h3>
-                        <div class="card-meta">
-                            <span>Level B1 - Intermediate</span>
-                        </div>
-                    </div>
-                    <div class="card-content">
-                        <p style="font-size: 16px; line-height: 1.8;">
-                            Ability to communicate in everyday and simple professional situations.
-                        </p>
-                    </div>
-                </div>
-            </div>
+    <details class="more">
+      <summary>Course details</summary>
+      <div class="body">
+        <p><b>ENSEEIHT.</b> Computer science: artificial intelligence, optimisation, complex systems.</p>
+        <p><b>Prépa des INP.</b> Mathematics, physics, engineering sciences.</p>
+        <p><b>Baccalauréat.</b> Mathematics and physics. Entered for the Concours Général in French and in history (2021).</p>
+      </div>
+    </details>
 
-            <!-- International Mobility Projects -->
-            <div style="margin-top: 100px;">
-                <h3 style="font-family: 'Playfair Display', serif; font-size: 48px; color: var(--brown); margin-bottom: 30px; text-align: center;"
-                    id="projets">
-                    International Mobility Projects
-                </h3>
-                <p style="text-align: center; margin-bottom: 60px; color: var(--dark-brown); font-size: 16px;">
-                    Planned destinations aligned with my career goals in AI, blockchain, and medical technology innovation
-                </p>
-
-                <!-- Motivation for International Experience -->
-                <div class="objectif-box fade-up" style="background: var(--sage); margin-bottom: 60px;">
-                    <p class="objectif-text">
-                        International mobility is essential to my professional development. Working in diverse cultural
-                        and
-                        technical environments will broaden my perspective on technology innovation, expose me to
-                        different
-                        approaches to problem-solving, and help me build a global professional network. I aim to gain
-                        experience
-                        in countries leading innovation while developing cross-cultural competencies
-                        essential
-                        for modern tech leadership.
-                    </p>
-                </div>
-
-                <!-- Project 1: United States (Silicon Valley / GT) -->
-                <div class="editorial-card fade-up">
-                    <div class="card-header">
-                        <h3 class="card-title">🇺🇸 Mobility Project 1: United States</h3>
-                        <div class="card-meta">
-                            <span>Target: Silicon Valley / Georgia Tech</span>
-                            <span>Duration: 1 semester or internship</span>
-                        </div>
-                    </div>
-                    <div class="card-content">
-                        <p style="font-size: 16px; line-height: 1.8; margin-bottom: 20px;">
-                            <strong>Motivation:</strong> The United States, particularly Silicon Valley and Boston,
-                            represents
-                            the global epicenter of AI and blockchain innovation. Companies like OpenAI, Google
-                            DeepMind, and
-                            leading blockchain firms are headquartered there.
-                        </p>
-                        <ul>
-                            <li><strong>Target Institutions:</strong> Georgia Tech, or tech
-                                companies
-                                in San Francisco Bay Area</li>
-                            <li><strong>Focus Areas:</strong> Advanced AI research, scalability solutions,
-                                healthtech innovation</li>
-                            <li><strong>Expected Learning:</strong> Exposure to cutting-edge research, startup ecosystem
-                                immersion,
-                                networking with industry leaders</li>
-                            <li><strong>Career Alignment:</strong> Directly supports my goal of becoming a technical
-                                leader at
-                                the intersection of AI, blockchain and medical technologies</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Project 2: Switzerland (ETH Zurich / EPFL) -->
-                <div class="editorial-card fade-up">
-                    <div class="card-header">
-                        <h3 class="card-title">🇨🇭 Mobility Project 2: Switzerland</h3>
-                        <div class="card-meta">
-                            <span>Target: ETH Zurich / EPFL / Crypto Valley</span>
-                            <span>Duration: 1 semester</span>
-                        </div>
-                    </div>
-                    <div class="card-content">
-                        <p style="font-size: 16px; line-height: 1.8; margin-bottom: 20px;">
-                            <strong>Motivation:</strong> Switzerland combines world-class technical universities (ETH
-                            Zurich, EPFL)
-                            with the "Crypto Valley" in Zug - the global hub for blockchain companies and foundations
-                            like Ethereum.
-                        </p>
-                        <ul>
-                            <li><strong>Target Institutions:</strong> ETH Zurich (top 10 global engineering school),
-                                EPFL
-                                (École Polytechnique Fédérale de Lausanne)</li>
-                            <li><strong>Focus Areas:</strong> Distributed systems, cryptography, blockchain governance
-                            </li>
-                            <li><strong>Expected Learning:</strong> Academic rigor in computer science, proximity to
-                                major
-                                blockchain foundations, multilingual environment (German/French/English)</li>
-                            <li><strong>Career Alignment:</strong> Ideal for deepening theoretical understanding of
-                                blockchain
-                                consensus mechanisms and cryptographic protocols</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Project 3: Singapore (NUS / NTU) -->
-                <div class="editorial-card fade-up">
-                    <div class="card-header">
-                        <h3 class="card-title">🇸🇬 Mobility Project 3: Singapore</h3>
-                        <div class="card-meta">
-                            <span>Target: NUS / NTU / Tech Companies</span>
-                            <span>Duration: Semester exchange or internship</span>
-                        </div>
-                    </div>
-                    <div class="card-content">
-                        <p style="font-size: 16px; line-height: 1.8; margin-bottom: 20px;">
-                            <strong>Motivation:</strong> Singapore is Asia's leading technology and finance hub, with
-                            strong government
-                            support for AI and blockchain innovation. The city-state bridges Eastern and Western
-                            business cultures.
-                        </p>
-                        <ul>
-                            <li><strong>Target Institutions:</strong> National University of Singapore (NUS), Nanyang
-                                Technological
-                                University (NTU), or fintech companies</li>
-                            <li><strong>Focus Areas:</strong> AI in finance, smart city technologies, blockchain in
-                                supply chain</li>
-                            <li><strong>Expected Learning:</strong> Asian approach to technology adoption, fintech
-                                ecosystem exposure,
-                                emerging markets perspective</li>
-                            <li><strong>Career Alignment:</strong> Particularly relevant for my interest in fintech and
-                                the convergence
-                                of AI with financial services</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Career Alignment Summary -->
-                <div style="margin-top: 60px;">
-                    <h3
-                        style="font-family: 'Playfair Display', serif; font-size: 36px; color: var(--brown); margin-bottom: 30px;">
-                        How International Experience Shapes My Career Goals
-                    </h3>
-                    <div class="editorial-card fade-up">
-                        <div class="card-content">
-                            <p style="font-size: 16px; line-height: 1.8; margin-bottom: 15px;">
-                                Each mobility destination serves specific career development objectives:
-                            </p>
-                            <ul style="margin-left: 0; padding-left: 20px;">
-                                <li style="margin-bottom: 15px;"><strong>United States:</strong> Exposure to fast-paced
-                                    innovation
-                                    culture, startup ecosystem, and cutting-edge AI research</li>
-                                <li style="margin-bottom: 15px;"><strong>Switzerland:</strong> Academic excellence,
-                                    blockchain
-                                    industry concentration, multilingual professional environment</li>
-                                <li style="margin-bottom: 15px;"><strong>Singapore:</strong> Asia-Pacific market
-                                    perspective,
-                                    fintech applications, cross-cultural business practices</li>
-                            </ul>
-                            <p style="font-size: 16px; line-height: 1.8; margin-top: 20px;">
-                                These experiences will prepare me for leadership roles in global technology companies or
-                                to launch
-                                international ventures in AI, blockchain or medical sectors.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <div class="block" id="skills">
+      <h3>Skills</h3>
+      <ul class="rows">
+        <li><span class="k">Systems that must be fast</span><span>Go, Rust and Python, on PostgreSQL, Redis and WebRTC.</span></li>
+        <li><span class="k">Real-time and AI</span><span>Audio pipelines, speech-to-text, LLM integration, speaker identification.</span></li>
+        <li><span class="k">Product and field</span><span>Deployment on client sites, medical-device regulation, GDPR.</span></li>
+        <li><span class="k">Interfaces</span><span>Svelte, React, React Native, Android in Kotlin.</span></li>
+        <li><span class="k">Under the hood</span><span>Reverse engineering, C++, elliptic-curve cryptography.</span></li>
+      </ul>
+      <details class="more">
+        <summary>Full list</summary>
+        <div class="body">
+          <p><b>Systems that must be fast.</b> Go (gin, fiber, fasthttp, WebSocket), Rust microservices, Python. PostgreSQL with pgvector, MongoDB, Redis, Elasticsearch, RabbitMQ. API design, OpenAPI, webhooks, WebRTC. Docker, Linux and systemd, Git.</p>
+          <p><b>Real-time and AI.</b> Real-time audio pipelines, speech-to-text and speech synthesis, LLM integration, embeddings and vector search, speaker identification (SpeechBrain), pre-trained and fine-tuned models.</p>
+          <p><b>Product and field.</b> Customer onboarding and deployment on client sites, Power BI dashboards, medical-device regulation (MDR, ANSM), GDPR.</p>
+          <p><b>Interfaces.</b> Svelte, React, Tailwind. React Native with Expo. Android in Kotlin.</p>
+          <p><b>Under the hood.</b> Reverse engineering (IDA, memory analysis), C++, elliptic-curve cryptography, PGP.</p>
         </div>
-    </section>
+      </details>
+    </div>
+  </div>
+</section>
 
-    <!-- Civic Engagement -->
-    <section class="content-page" id="engagement">
-        <div class="content-container">
-            <div class="page-header fade-up">
-                <h2 class="page-title">Civic Engagement</h2>
-                <p class="page-subtitle">Sustainability & Community Contribution</p>
-            </div>
+<!-- ═════════ Career development ═════════ -->
+<section class="sec" id="career" aria-labelledby="h-career">
+  <div class="wrap">
+    <h2 id="h-career">Career development</h2>
 
-            <div class="objectif-box fade-up" style="background: var(--sage);">
-                <p class="objectif-text">
-                    As part of the ENSEEIHT engineering diploma requirements, students must complete 40 weeks of civic
-                    engagement. This section is dedicated to documenting my civic commitments, sustainability projects,
-                    and initiatives aimed at contributing positively to society. I am committed to meaningful engagement
-                    that aligns with my values in technology accessibility, environmental sustainability, and education.
-                </p>
-            </div>
+    <div id="memoris">
+      <h3 style="margin-bottom:20px">Mémoris</h3>
+      <p class="lead">A prompter, like in a theatre. A discreet earpiece follows the conversation and slips the missing word into the wearer's ear.</p>
 
-            <div style="margin-top: 60px;">
-                <h3
-                    style="font-family: 'Playfair Display', serif; font-size: 36px; color: var(--brown); margin-bottom: 40px;">
-                    Areas of Engagement
-                </h3>
-
-                <div class="skills-editorial">
-                    <div class="skill-block fade-up">
-                        <h3>♻️ Environmental Sustainability</h3>
-                        <p style="margin-top: 15px; line-height: 1.8; color: var(--dark-brown);">
-                            <strong>Planned Activities:</strong> Participation in TEDD (Transition Écologique et
-                            Développement
-                            Durable) association at ENSEEIHT. Focus on sustainable technology practices, energy
-                            efficiency
-                            in data centers, and green computing initiatives. Target: 10-15 weeks of involvement through
-                            workshops, awareness campaigns, and eco-responsible tech projects.
-                        </p>
-                    </div>
-
-                    <div class="skill-block fade-up">
-                        <h3>💻 Digital Literacy & Education</h3>
-                        <p style="margin-top: 15px; line-height: 1.8; color: var(--dark-brown);">
-                            <strong>Planned Activities:</strong> Volunteer as coding instructor for underprivileged
-                            youth
-                            or students from non-technical backgrounds. Teach fundamental programming, introduce AI
-                            concepts,
-                            and demystify blockchain technology. Partner with local community centers or NGOs promoting
-                            digital inclusion. Target: 10-12 weeks.
-                        </p>
-                    </div>
-
-                    <div class="skill-block fade-up">
-                        <h3>🎓 Mentoring & Tutoring</h3>
-                        <p style="margin-top: 15px; line-height: 1.8; color: var(--dark-brown);">
-                            <strong>Planned Activities:</strong> Mentor junior students at ENSEEIHT or Prépa des INPs in
-                            mathematics, physics, and computer science. Provide guidance on career paths in tech, help
-                            with
-                            technical projects, and share professional experiences. Target: 8-10 weeks.
-                        </p>
-                    </div>
-
-                    <div class="skill-block fade-up">
-                        <h3>🌍 Technology for Social Good</h3>
-                        <p style="margin-top: 15px; line-height: 1.8; color: var(--dark-brown);">
-                            <strong>Planned Activities:</strong> Contribute technical skills to non-profit organizations
-                            or social enterprises. Potential projects: developing websites for local associations,
-                            creating
-                            data analysis tools for NGOs, or building educational platforms. Target: 10-12 weeks.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Engagement Timeline -->
-            <div style="margin-top: 80px;">
-                <h3
-                    style="font-family: 'Playfair Display', serif; font-size: 36px; color: var(--brown); margin-bottom: 40px;">
-                    40-Week Engagement Tracker
-                </h3>
-
-                <div class="editorial-card fade-up">
-                    <div class="card-content" style="padding: 40px;">
-                        <div style="text-align: center; margin-bottom: 30px;">
-                            <p style="font-size: 18px; color: var(--dark-brown); margin-bottom: 20px;">
-                                📊 Current Progress: <strong>0 / 40 weeks completed</strong>
-                            </p>
-                            <div
-                                style="background: #e0e0e0; height: 30px; border-radius: 15px; overflow: hidden; margin: 20px 0;">
-                                <div style="background: var(--sage); width: 0%; height: 100%; transition: width 0.3s;">
-                                </div>
-                            </div>
-                        </div>
-
-                        <h4
-                            style="font-family: 'Playfair Display', serif; font-size: 22px; color: var(--brown); margin-bottom: 20px; margin-top: 40px;">
-                            Planned Engagement Timeline (2025-2027)
-                        </h4>
-                        <ul style="margin-left: 20px; line-height: 2;">
-                            <li><strong>Fall 2025:</strong> Begin involvement with TEDD association, attend
-                                environmental
-                                sustainability workshops (Target: 3-4 weeks)</li>
-                            <li><strong>Spring 2026:</strong> Continue TEDD participation, develop pro-bono tech
-                                solution
-                                for local NGO (Target: 6-8 weeks)</li>
-                            <li><strong>Academic Year 2026-2027:</strong> Sustained engagement through tutoring and
-                                environmental projects (Target: remaining weeks to reach 40)</li>
-                        </ul>
-
-                        <p style="margin-top: 30px; font-style: italic; color: var(--terracotta); text-align: center;">
-                            This section will be regularly updated with completed projects and validated civic
-                            engagement hours.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Why Civic Engagement Matters -->
-            <div style="margin-top: 60px;">
-                <h3
-                    style="font-family: 'Playfair Display', serif; font-size: 36px; color: var(--brown); margin-bottom: 30px;">
-                    Why Civic Engagement Matters to Me
-                </h3>
-                <div class="editorial-card fade-up">
-                    <div class="card-content">
-                        <p style="font-size: 16px; line-height: 1.8;">
-                            As an engineer working at the intersection of AI, blockchain and medical technologies, I believe technology should
-                            serve society and be accessible to all. Civic engagement allows me to give back to the
-                            community,
-                            share my technical knowledge with those who might not have access to it, and contribute to
-                            environmental sustainability through responsible technology practices.
-                        </p>
-                        <p style="font-size: 16px; line-height: 1.8; margin-top: 15px;">
-                            My focus areas reflect my conviction that engineers have a responsibility to address digital
-                            inequality, environmental challenges, and educational gaps. By dedicating time to these
-                            causes,
-                            I aim to become not just a skilled technologist, but a socially conscious leader who uses
-                            innovation for positive impact.
-                        </p>
-                    </div>
-                </div>
-            </div>
+      <div class="scene" id="scene" data-state="rest">
+        <div class="line" id="l1">
+          <p class="spk">The visitor <small>grand-daughter</small></p>
+          <p class="said">Hi Grandma! I brought the photos from the wedding.</p>
         </div>
-    </section>
-
-    <!-- Sport & Activités -->
-    <section class="content-page" style="background: white;">
-        <div class="content-container">
-            <div class="page-header fade-up">
-                <h2 class="page-title">Sports & Activities</h2>
-                <p class="page-subtitle">Athletics & Personal Interests</p>
-            </div>
-
-            <!-- Centres d'intérêt -->
-            <div
-                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-bottom: 80px;">
-                <div class="editorial-card fade-up">
-                    <div class="card-header" style="border-bottom-color: var(--sage);">
-                        <h3 class="card-title" style="font-size: 28px;">💻 Computer Science</h3>
-                    </div>
-                    <div class="card-content">
-                        <p style="line-height: 1.8;">
-                            Passion for new technologies, innovation, and development of cutting-edge technical
-                            solutions.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="editorial-card fade-up">
-                    <div class="card-header" style="border-bottom-color: var(--terracotta);">
-                        <h3 class="card-title" style="font-size: 28px;">🔬 Research</h3>
-                    </div>
-                    <div class="card-content">
-                        <p style="line-height: 1.8;">
-                            Continuous technology and scientific watch, exploration of new fields and methodologies.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="editorial-card fade-up">
-                    <div class="card-header" style="border-bottom-color: var(--brown);">
-                        <h3 class="card-title" style="font-size: 28px;">💰 Finance</h3>
-                    </div>
-                    <div class="card-content">
-                        <p style="line-height: 1.8;">
-                            Strong interest in financial markets, fintech, and cryptocurrencies.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="editorial-card fade-up">
-                    <div class="card-header" style="border-bottom-color: var(--light-sage);">
-                        <h3 class="card-title" style="font-size: 28px;">💡 Innovation</h3>
-                    </div>
-                    <div class="card-content">
-                        <p style="line-height: 1.8;">
-                            Constant exploration of creative and disruptive solutions to contemporary problems.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Activités sportives -->
+        <div class="line" id="l2">
+          <p class="spk">The wearer <small>hesitates</small></p>
+          <p class="said">Oh, how lovely… hello, <span class="gap" aria-hidden="true"></span></p>
         </div>
-    </section>
-
-    <!-- Contact Final -->
-    <section class="content-page" id="contact">
-        <div class="content-container">
-            <div class="page-header fade-up">
-                <h2 class="page-title">Contact</h2>
-                <p class="page-subtitle">Let's Stay Connected</p>
-            </div>
-
-            <div class="objectif-box fade-up" style="background: var(--dark-brown);">
-                <p class="objectif-text" style="text-align: center;">
-                    Feel free to contact me to discuss projects, professional opportunities, or to exchange ideas on
-                    technical subjects. I'm open to any enriching collaboration.
-                </p>
-            </div>
-
-            <div class="contact-editorial" style="margin-top: 60px;">
-                <div class="contact-item">
-                    <div class="contact-label">Professional Email</div>
-                    <div class="contact-value">gregoire.triay@etu.toulouse-inp.fr</div>
-                </div>
-                <div class="contact-item">
-                    <div class="contact-label">Phone</div>
-                    <div class="contact-value">+33 6 13 69 23 92</div>
-                </div>
-                <div class="contact-item">
-                    <div class="contact-label">Internship Availability</div>
-                    <div class="contact-value">2 months - 2025/2026</div>
-                </div>
-            </div>
-
-            <!-- Liens rapides -->
-            <div style="text-align: center; margin-top: 80px;">
-                <h3
-                    style="font-family: 'Playfair Display', serif; font-size: 36px; color: var(--brown); margin-bottom: 40px;">
-                    Quick Links
-                </h3>
-                <div class="cv-buttons">
-                    <a href="mailto:gregoire.triay@etu.toulouse-inp.fr" class="btn-editorial">📧 Send Email</a>
-                    <a href="https://www.linkedin.com/in/gr%C3%A9goire-triay-b07b75386/"
-                        class="btn-editorial outline">💼 LinkedIn</a>
-                    <a href="https://github.com/greg-lancet" class="btn-editorial outline">🐱 GitHub</a>
-                    <a href="./cvs/cv_fr.pdf" class="btn-editorial outline">📄 CV PDF</a>
-                </div>
-            </div>
+        <div class="line" id="l3">
+          <p class="spk">The wearer</p>
+          <p class="said">…hello, Claire! Come and sit down.</p>
         </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div style="max-width: 1200px; margin: 0 auto;">
-            <h2 class="footer-title">Grégoire Triay</h2>
-            <p style="font-size: 14px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 40px;">
-                Solution Architect × Engineering Student × AI & Blockchain Expert
-            </p>
-
-            <div class="footer-links">
-                <a href="#home">Home</a>
-                <a href="#engineering">Education</a>
-                <a href="#career">Career</a>
-                <a href="#mobility">Mobility</a>
-                <a href="#engagement">Engagement</a>
-                <a href="#contact">Contact</a>
-            </div>
-
-            <div style="margin-top: 60px; padding-top: 40px; border-top: 1px solid rgba(245, 241, 232, 0.2);">
-                <p class="copyright">
-                    © 2025 Grégoire Triay - E-Portfolio | ENSEEIHT - Digital Sciences<br>
-                    <span style="font-size: 10px; opacity: 0.5; margin-top: 10px; display: inline-block;">
-                        Created as part of the CAM L3 - Marketing module
-                    </span>
-                </p>
-            </div>
+        <div class="ear">
+          <p class="label">Mémoris, in the wearer's ear only</p>
+          <p class="clock" id="clock" aria-hidden="true">1.18 s</p>
+          <div class="meter" aria-hidden="true"><i id="meter" style="width:78.7%"></i></div>
+          <p class="meter-cap" aria-hidden="true"><span>0</span><span>1.5 s</span></p>
+          <p class="heard">Claire.<br>Your grand-daughter.</p>
+          <button class="play" id="play" type="button">Play the scene</button>
         </div>
-    </footer>
+      </div>
+      <p class="small scene-cap">Illustrative scenario with invented names. The whisper is under ten words and arrives in under a second and a half.</p>
+      <p class="sr" aria-live="polite" id="live"></p>
 
-    <script>
-        // Smooth scroll
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            });
-        });
+      <ul class="three">
+        <li><b>Built alone</b>A real-time pipeline in Go and an Android relay in Kotlin.</li>
+        <li><b>Nothing recorded</b>No raw audio is stored, and data is erased on request.</li>
+        <li><b>Niteo prize</b>Also in the Lanceur d'Étoiles programme and Bras Droit des Dirigeants mentoring.</li>
+      </ul>
+      <p class="cta"><a class="btn solid" href="memoris.html">Read the Mémoris case</a></p>
+    </div>
 
-        // Intersection Observer pour les animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
+    <div class="block" id="experience">
+      <h3>Experience</h3>
+      <div class="roles">
+        <details class="role">
+          <summary><span><span class="rt">Solution architect intern, Connektica</span><span class="rm">Toulouse and Montréal, June to July 2025</span><span class="rr">Received a job offer at the end of the internship.</span></span></summary>
+          <ul>
+            <li>A forward-deployed role on Connektica's platform for aerospace, space and industrial customers: installation, user onboarding and day-to-day adoption on site.</li>
+            <li>Led a technical review of the product, then shipped a setup wizard and onboarding improvements to remove friction at installation.</li>
+            <li>Built a Power BI dashboard on the platform's data for a prospective customer, learning the tool on the job.</li>
+          </ul>
+        </details>
+        <details class="role">
+          <summary><span><span class="rt">Independent algorithmic trader</span><span class="rm">2020 to 2023</span><span class="rr">Trading bots built from scratch in Rust and Go, with sub-second execution.</span></span></summary>
+          <ul>
+            <li>Strategies: cross-exchange arbitrage, basis trading, funding-rate arbitrage, market making.</li>
+            <li>Designed and maintained the whole infrastructure: execution engine, exchange connectors, real-time risk monitoring.</li>
+            <li>Ran deployment and uptime alone across several exchanges.</li>
+          </ul>
+        </details>
+        <details class="role">
+          <summary><span><span class="rt">Freelance back-end developer, Rust and Go</span><span class="rm">Remote, 2017 to 2019</span><span class="rr">Personal projects, paid freelance work and friends' startups, always on the back-end side.</span></span></summary>
+          <ul>
+            <li>Symphonia: a multi-protocol proxy system, network performance, custom solutions for users.</li>
+            <li>Tchoo: Rust smart contracts on Elrond (now MultiversX), scalable back-end, blockchain deployments.</li>
+            <li>Cloothe: Go back-end for a fashion social network, deep-learning recommendation engine, MongoDB and Redis infrastructure.</li>
+            <li>Tuleeps: high-performance Rust services, a matching system, WebRTC messaging.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
+    <div class="block" id="pitch">
+      <h3>Pitch video</h3>
+      <div class="video">
+        <div class="player" id="player">
+          <a class="go" href="https://vimeo.com/1132628377/068c547d1f" data-t="0"><i aria-hidden="true"></i><span>Play "Unique Value Proposal", 3 min 50</span></a>
+        </div>
+        <div class="chapters" id="chapters">
+          <a href="https://vimeo.com/1132628377/068c547d1f#t=0s" data-t="0"><span>0:00</span>Introduction</a>
+          <a href="https://vimeo.com/1132628377/068c547d1f#t=50s" data-t="50"><span>0:50</span>Present</a>
+          <a href="https://vimeo.com/1132628377/068c547d1f#t=90s" data-t="90"><span>1:30</span>Past</a>
+          <a href="https://vimeo.com/1132628377/068c547d1f#t=140s" data-t="140"><span>2:20</span>Future</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+<!-- ═════════ International mobility ═════════ -->
+<section class="sec" id="mobility" aria-labelledby="h-mob">
+  <div class="wrap">
+    <h2 id="h-mob">International mobility</h2>
+    <p class="lead">Confirmed: an academic exchange at WUST, China, from March to mid-July 2027.</p>
+    <div class="text" style="margin-top:24px">
+      <p>That is about 19 weeks, and the degree requires 17. I will keep working remotely one day a week during the exchange. I speak French as a native, English at C2 and Spanish at B1.</p>
+    </div>
 
-        // Parallax effect pour le hero
-        window.addEventListener('scroll', () => {
-            const scrolled = window.pageYOffset;
-            const hero = document.querySelector('.hero');
-            if (hero && scrolled < window.innerHeight) {
-                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
-            }
-        });
+    <div class="block">
+      <h3>Three further projects, one per plan</h3>
+      <ul class="fields">
+        <li class="pa"><b>Switzerland</b><span class="where">ETH Zurich or EPFL</span><p>Plan A. Medical technology, health regulation and research hospitals in a multilingual country.</p></li>
+        <li class="pb on-b"><b>United States</b><span class="where">San Francisco Bay Area or Georgia Tech</span><p>Plan B. The forward deployed role was invented there, close to applied-AI companies and their customers.</p></li>
+        <li class="pc"><b>Singapore</b><span class="where">NUS or NTU</span><p>Plan C. An industrial and financial hub between Asian and Western ways of doing business.</p></li>
+      </ul>
+      <details class="more">
+        <summary>Why mobility matters for the plan</summary>
+        <div class="body">
+          <p>All three plans are international by default. The customers of a forward deployed engineer are rarely next door, Connektica works between Toulouse and Montréal, and Mémoris will need partners outside France.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
 
-        // Navigation active state
-        window.addEventListener('scroll', () => {
-            let current = '';
-            const sections = document.querySelectorAll('section[id]');
+<!-- ═════════ Civic ═════════ -->
+<section class="sec" id="civic" aria-labelledby="h-civ">
+  <div class="wrap">
+    <h2 id="h-civ">Sustainability and civic engagement</h2>
+    <p class="count"><b>0</b><span>of the 40 hours of civic engagement required before graduation are done so far.</span></p>
+    <div class="text">
+      <p>Mémoris taught me that technology is judged by the people who did not ask for it: an 80-year-old, a carer with no time. I want my engagement to be with those people.</p>
+    </div>
+    <div class="block" style="margin-top:72px">
+      <h3>What I plan to do</h3>
+      <ul class="rows">
+        <li><span class="k">Mentoring</span><span>First-year and prépa students in mathematics, physics and computer science.</span></li>
+        <li><span class="k">Teaching</span><span>Programming basics for people far from technology, with a local association.</span></li>
+        <li><span class="k">Technical help</span><span>A website or a data tool for a non-profit.</span></li>
+        <li><span class="k">Responsible computing</span><span>With the school's ecological-transition association.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.clientHeight;
-                if (pageYOffset >= sectionTop - 200) {
-                    current = section.getAttribute('id');
-                }
-            });
+<!-- ═════════ Sport ═════════ -->
+<section class="sec" id="sport" aria-labelledby="h-sport">
+  <div class="wrap">
+    <h2 id="h-sport">Sport and other activities</h2>
+    <ul class="rows">
+      <li><span class="k">Sport</span><span>Running, tennis and weight training.</span></li>
+      <li><span class="k">Markets</span><span>Trading systems, as a long-running side interest.</span></li>
+      <li><span class="k">Reverse engineering</span><span>Taking software apart to see how it works.</span></li>
+      <li><span class="k">Geopolitics</span><span>I follow world politics every day: conflicts, elections and political movements abroad, through open-source feeds such as OSINTdefender.</span></li>
+      <li><span class="k">Scientific reading</span><span>Biology, physics and chemistry. It is how I ended up in health technology.</span></li>
+    </ul>
+  </div>
+</section>
 
-            document.querySelectorAll('.nav-links a').forEach(link => {
-                link.style.color = 'var(--cream)';
-                if (link.getAttribute('href') === `#${current}`) {
-                    link.style.color = 'var(--terracotta)';
-                }
-            });
-        });
+<!-- ═════════ Contact ═════════ -->
+<section class="sec contact on-b" id="contact" aria-labelledby="h-con">
+  <div class="wrap">
+    <h2 id="h-con">Contact</h2>
+    <a class="mail" href="mailto:gregoire.triay@etu.toulouse-inp.fr">gregoire.triay@etu.toulouse-inp.fr</a>
+    <p class="lead">Based in Toulouse. Looking for an internship in a startup or scale-up: forward deployed engineer, solutions architect, or right hand to a founder.</p>
+    <p class="out">
+      <a href="https://www.linkedin.com/in/gr%C3%A9goire-triay-b07b75386/">LinkedIn</a>
+      <a href="https://github.com/greg-lancet">GitHub</a>
+      <a href="https://memoris.health">memoris.health</a>
+      <a href="cvs/cv_en.pdf">CV in English</a>
+      <a href="cvs/cv_fr.pdf">CV in French</a>
+    </p>
+    <footer>Grégoire Triay. ePortfolio, ENSEEIHT, 2026 to 2027.</footer>
+  </div>
+</section>
 
-        // Hover effect sur les cartes éditoriales
-        document.querySelectorAll('.editorial-card').forEach(card => {
-            card.addEventListener('mouseenter', function () {
-                this.style.transform = 'translateY(-5px)';
-                this.style.transition = 'all 0.3s ease';
-            });
+</main>
 
-            card.addEventListener('mouseleave', function () {
-                this.style.transform = 'translateY(0)';
-            });
-        });
+<script>
+(function(){
+  var $ = function(s,r){return (r||document).querySelector(s)};
+  var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 
-        // Image placeholder colors rotation
-        const imgSections = document.querySelectorAll('.editorial-section');
-        imgSections.forEach((section, index) => {
-            section.addEventListener('click', function () {
-                console.log(`Section ${index + 1} clicked`);
-                // Vous pouvez ajouter une navigation vers les sections correspondantes
-            });
-        });
+  /* menu */
+  var btn = $('.menu-btn'), links = $('#links');
+  function closeMenu(){ links.classList.remove('open'); btn.setAttribute('aria-expanded','false'); btn.textContent = 'Menu'; }
+  btn.addEventListener('click', function(){
+    var o = links.classList.toggle('open');
+    btn.setAttribute('aria-expanded', o ? 'true' : 'false');
+    btn.textContent = o ? 'Close' : 'Menu';
+  });
+  links.addEventListener('click', function(e){ if(e.target.closest('a')) closeMenu(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && links.classList.contains('open')){ closeMenu(); btn.focus(); } });
 
-        // Mobile menu toggle (à implémenter si nécessaire)
-        const createMobileMenu = () => {
-            if (window.innerWidth <= 768) {
-                const nav = document.querySelector('.top-nav');
-                // Logique du menu mobile à ajouter si besoin
-            }
-        };
+  /* current section in the nav */
+  var navA = $$('#links a'), secs = navA.map(function(a){ return $(a.getAttribute('href')); });
+  function mark(){
+    var y = window.scrollY + 140, cur = 0;
+    secs.forEach(function(s,i){ if(s.offsetTop <= y) cur = i; });
+    if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = secs.length - 1;
+    navA.forEach(function(a,i){ if(i === cur) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(function(){ ticking = false; mark(); }); } }, {passive:true});
+  mark();
 
-        window.addEventListener('resize', createMobileMenu);
-        createMobileMenu();
-    </script>
+  /* life line */
+  var box = $('#life');
+  var C = {ink:'#0B1030', a:'#A9CFEA', b:'#2440C8', c:'#FFC940', mute:'#4B5273'};
+  function draw(){
+    var W = box.clientWidth; if(!W) return;
+    var wide = W >= 760;
+    var H = wide ? 300 : 236, L = wide ? 78 : 3, R = wide ? 292 : 44;
+    var ys = wide ? 104 : 84, yw = wide ? 160 : 130, ym = (ys + yw)/2;
+    var yA = wide ? 52 : 40, yC = wide ? 212 : 174, ax = H - 34;
+    var Y0 = 2017.2, Y1 = 2031.2;
+    var x = function(y){ return Math.round((L + (y - Y0)/(Y1 - Y0)*(W - L - R))*10)/10; };
+    var o = [], xn = x(2026.95), xe = x(Y1), xa = x(2026.2), k = (xn - xa)*0.6;
+    var line = function(x1,y1,x2,y2,c,w,extra){ o.push('<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'" '+(extra||'')+'/>'); };
+    var text = function(tx,ty,s,c,size,anchor,weight){ o.push('<text x="'+tx+'" y="'+ty+'" fill="'+c+'" font-size="'+size+'" text-anchor="'+(anchor||'start')+'" font-weight="'+(weight||500)+'">'+s+'</text>'); };
+
+    /* age axis */
+    line(x(Y0), ax, xe, ax, C.ink, 1);
+    for(var a = 12; a <= 26; a++){
+      var tx = x(2005.2 + a);
+      line(tx, ax, tx, ax + 8, C.ink, 1.5);
+      if(wide || a % 2 === 0) text(tx, ax + 26, a, a > 21 ? C.mute : C.ink, wide ? 15 : 13, 'middle', a > 21 ? 500 : 700);
+    }
+    if(wide) text(L - 16, ax + 26, 'Age', C.mute, 15, 'end', 500);
+
+    /* tracks */
+    o.push('<path d="M'+x(Y0)+' '+ys+'H'+xa+'C'+(xa+k)+' '+ys+' '+(xn-k)+' '+ym+' '+xn+' '+ym+'" fill="none" stroke="'+C.a+'" stroke-width="7"/>');
+    line(x(Y0), yw, x(2023.95), yw, C.ink, 4);
+    line(x(2023.95), yw, x(2025.45), yw, C.ink, 1.5, 'stroke-dasharray="2 5"');
+    o.push('<path d="M'+x(2025.45)+' '+yw+'H'+xa+'C'+(xa+k)+' '+yw+' '+(xn-k)+' '+ym+' '+xn+' '+ym+'" fill="none" stroke="'+C.ink+'" stroke-width="4"/>');
+
+    /* planned branches */
+    var sq = wide ? 38 : 28, plans = [
+      [yA, C.a, C.ink, 'A', 'Founder and CEO', 'Mémoris'],
+      [ym, C.b, '#fff', 'B', 'Forward deployed engineer', 'applied AI'],
+      [yC, C.c, C.ink, 'C', 'Solution architect', 'industrial software']];
+    plans.forEach(function(p){
+      var kk = (xe - xn)*0.5, yy = p[0];
+      o.push('<path d="M'+xn+' '+ym+'C'+(xn+kk)+' '+ym+' '+(xe-kk)+' '+yy+' '+xe+' '+yy+'" fill="none" stroke="'+C.ink+'" stroke-width="3" stroke-dasharray="8 7"/>');
+      o.push('<rect x="'+(xe+4)+'" y="'+(yy - sq/2)+'" width="'+sq+'" height="'+sq+'" fill="'+p[1]+'"/>');
+      o.push('<text x="'+(xe + 4 + sq/2)+'" y="'+(yy + sq*0.24)+'" fill="'+p[2]+'" font-size="'+(sq*0.66)+'" text-anchor="middle" font-weight="900" style="font-stretch:120%">'+p[3]+'</text>');
+      if(wide){
+        text(xe + sq + 18, yy - 2, p[4], C.ink, 17, 'start', 750);
+        text(xe + sq + 18, yy + 18, p[5], C.mute, 15, 'start', 500);
+      }
+    });
+
+    /* the exchange in China */
+    line(x(2027.2), ax - 8, x(2027.54), ax - 8, C.b, 6);
+    text(x(2027.2), ax - 20, 'WUST, China', C.ink, wide ? 14.5 : 13, 'start', 600);
+
+    /* stations */
+    var st = function(yr, yy, label, lvl, up, end){
+      if(!wide) return;
+      var sx = x(yr), ly = up ? yy - 17 - lvl*22 : yy + 27 + lvl*22;
+      if(lvl) line(sx, yy, sx, up ? ly + 5 : ly - 14, C.ink, 1);
+      text(end ? sx + 7 : sx - 7, ly, label, C.ink, 15, end ? 'end' : 'start', 500);
+      o.push('<circle cx="'+sx+'" cy="'+yy+'" r="5.5" fill="#fff" stroke="'+C.ink+'" stroke-width="3"/>');
+    };
+    st(2017.2, yw, W < 1000 ? 'Freelance' : 'Freelance back-ends', 0, false);
+    st(2020.2, yw, W < 1000 ? 'Trading' : 'Algorithmic trading', 0, false);
+    if(W < 1000){
+      st(2025.45, yw, 'Connektica', 0, false, true);
+      st(2025.85, yw, 'Mémoris', 1, false, true);
+    } else {
+      st(2025.45, yw, 'Connektica', 1, false);
+      st(2025.85, yw, 'Mémoris', 0, false);
+    }
+    st(2022.5, ys, 'Baccalauréat', 0, true, true);
+    st(2023.7, ys, 'Prépa des INP', 1, true);
+    st(2025.7, ys, 'ENSEEIHT', 0, true);
+
+    if(wide){
+      text(L - 16, ys + 5, 'School', C.ink, 16, 'end', 700);
+      text(L - 16, yw + 5, 'Work', C.ink, 16, 'end', 700);
+    } else {
+      text(L, ys - 14, 'School', C.ink, 14, 'start', 700);
+      text(L, yw + 24, 'Work', C.ink, 14, 'start', 700);
+    }
+
+    /* now */
+    line(xn, 24, xn, ax, C.ink, 1.5);
+    o.push('<circle cx="'+xn+'" cy="'+ym+'" r="10" fill="'+C.c+'" stroke="'+C.ink+'" stroke-width="3"/>');
+    text(xn, 16, 'now', C.ink, wide ? 16 : 14, 'middle', 800);
+
+    box.innerHTML = '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" aria-hidden="true" focusable="false">'+o.join('')+'</svg>';
+  }
+  draw();
+  var rz; window.addEventListener('resize', function(){ clearTimeout(rz); rz = setTimeout(draw, 80); });
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+
+  /* plans: A | B | C switch on phones */
+  var grid = $('#plans-grid'), sw = $$('.switch button');
+  sw.forEach(function(b){
+    b.addEventListener('click', function(){
+      grid.dataset.plan = b.dataset.plan;
+      sw.forEach(function(o){ o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+    });
+  });
+
+  /* the scene */
+  var scene = $('#scene'), clock = $('#clock'), meter = $('#meter'), play = $('#play'), live = $('#live');
+  var LAND = 1180, tick, waits = [];
+  function show(ms){ clock.textContent = (ms/1000).toFixed(2) + ' s'; meter.style.width = Math.min(100, ms/1500*100).toFixed(1) + '%'; }
+  function later(fn, ms){ waits.push(setTimeout(fn, ms)); }
+  play.addEventListener('click', function(){
+    waits.forEach(clearTimeout); waits = []; clearInterval(tick);
+    play.disabled = true; play.style.visibility = 'hidden';
+    scene.dataset.state = 's1'; show(0); live.textContent = '';
+    later(function(){
+      scene.dataset.state = 's2';
+      var t0 = performance.now();
+      tick = setInterval(function(){
+        var e = performance.now() - t0;
+        if(e < LAND){ show(e); return; }
+        clearInterval(tick); show(LAND);
+        scene.dataset.state = 's3';
+        live.textContent = 'Mémoris whispers after 1.18 seconds: Claire. Your grand-daughter.';
+        later(function(){
+          scene.dataset.state = 'done';
+          play.disabled = false; play.style.visibility = ''; play.textContent = 'Play again';
+        }, 1300);
+      }, 30);
+    }, 1500);
+  });
+
+  /* pitch video: the Vimeo player loads on click */
+  var player = $('#player');
+  function load(t){
+    var f = document.createElement('iframe');
+    f.title = 'Pitch video: Unique Value Proposal';
+    f.allow = 'autoplay; fullscreen; picture-in-picture';
+    f.src = 'https://player.vimeo.com/video/1132628377?h=068c547d1f&autoplay=1#t=' + t + 's';
+    player.innerHTML = ''; player.appendChild(f);
+  }
+  $$('#player .go, #chapters a').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); load(a.dataset.t || 0); player.scrollIntoView({block:'nearest'}); });
+  });
+})();
+</script>
 </body>
-
 </html>
